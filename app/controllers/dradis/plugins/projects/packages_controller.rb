@@ -3,6 +3,8 @@ module Dradis::Plugins::Projects
     skip_before_action :validate_scope
     skip_before_action :validate_template
 
+    self.download_type = 'projects.package'
+
     def create
       filename = Rails.root.join('tmp', 'dradis-export.zip')
 
@@ -12,8 +14,6 @@ module Dradis::Plugins::Projects
       })
       exporter = Dradis::Plugins::Projects::Export::Package.new(options)
       template = exporter.export(filename: filename)
-
-      track_download(filename: File.basename(filename), size: File.size(filename), type: 'project_package') if defined?(Dradis::Pro)
 
       send_file(filename)
     end
