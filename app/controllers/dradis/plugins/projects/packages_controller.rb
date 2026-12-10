@@ -3,6 +3,8 @@ module Dradis::Plugins::Projects
     skip_before_action :validate_scope
     skip_before_action :validate_template
 
+    self.download_type = 'projects.package'
+
     def create
       filename = Rails.root.join('tmp', 'dradis-export.zip')
 

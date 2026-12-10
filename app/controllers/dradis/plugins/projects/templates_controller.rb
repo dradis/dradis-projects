@@ -3,11 +3,13 @@ module Dradis::Plugins::Projects
     skip_before_action :validate_scope
     skip_before_action :validate_template
 
+    self.download_type = 'projects.template'
+
     def create
       # this allows us to have different exporters in different editions
       exporter_class = Rails.application.config.dradis.projects.template_exporter
 
-      options  = export_params.merge(
+      options = export_params.merge(
         plugin: Dradis::Plugins::Projects,
         scope: :all
       )
