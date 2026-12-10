@@ -3,6 +3,7 @@
   - Upgraded gems:
     - [gem]
   - Bugs fixes:
+    - Update image URLs that use the new image syntax when importing a project package
     - [future tense verb] [bug fix]
     - Bug tracker items:
       - [item]
